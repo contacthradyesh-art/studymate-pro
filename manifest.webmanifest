@@ -1,0 +1,11 @@
+{
+  "name": "Lakshya — Study Command Center",
+  "short_name": "Lakshya",
+  "description": "Offline-first evidence-based exam preparation planner",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11130f",
+  "theme_color": "#11130f",
+  "icons": []
+}
