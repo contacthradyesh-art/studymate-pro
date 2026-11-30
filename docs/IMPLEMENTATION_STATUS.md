@@ -22,6 +22,6 @@
 - Full native app blocker and police physical training module.
 
 ## Quality status
-- GitHub source files are committed.
-- Automated browser QA and production deployment verification have not yet been completed.
-- No successful Vercel deployment is claimed.
+- GitHub source files and a lightweight Node static-contract test suite are committed.
+- Vercel project `lakshya-study-command` is connected to this repository; the latest checked deployment reached READY.
+- Browser-level interaction QA has not been completed in this environment, so READY is not a claim that every screen has been visually or functionally browser-tested.
