@@ -1,27 +1,27 @@
 # Implementation Status
 
-## Source archive inspected
-- Supplied archive: `pz1E2gen5g1y9nak-grok-workspace.zip`
-- Project stack identified: React 19, TypeScript, TanStack Start/Router, Tailwind v4, Zustand and ts-fsrs.
-- Existing routes: Command/Mission home, Blueprint, Concepts, Evidence and Review.
-- Existing engine files include dates, FSRS bridge, mastery, mission, reducer, seed, store and types.
-- Existing test script does not include `src/lib/lakshya/engine.test.ts` in the configured test command.
-- The archive preview log shows a preview process configured on local port 8081; Grok's workspace contract expects the dev preview on 8080. This is a deployment/runtime issue to verify in the Grok environment, not evidence that the learning logic itself is broken.
+## Runnable MVP committed
+- Static mobile-first PWA shell with responsive desktop navigation.
+- Daily mission suggestions, primary exam and study-capacity settings.
+- Concept CRUD (add), evidence attempt logging and stable question-item identity.
+- Confidence and error classification.
+- Concept evidence gates and due-review queue.
+- Again / Hard / Good / Easy recall ratings with interval-based due dates.
+- Mock schedule, score capture and analysis completion.
+- Focus timer, session log, activity heatmap and streak.
+- JSON export/import and local reset.
+- Service worker caches the app shell.
 
-## GitHub initialization
-This repository has been initialized with product documentation only. The complete supplied source archive has not yet been imported into this repository, and no application implementation is claimed to be deployed.
+## Explicitly not implemented yet
+- The supplied Grok React/TypeScript source has not been imported into this repository.
+- FSRS: current MVP uses a simple interval heuristic; do not describe it as FSRS.
+- SQLite/OPFS or IndexedDB persistence: current MVP uses localStorage.
+- Encrypted backups, restore drill tests, schema migration framework.
+- Verified official exam blueprints, imported PYQ bank, true CBT section locks.
+- Remote AI mentor, cloud sync, multi-device conflict resolution.
+- Full native app blocker and police physical training module.
 
-## Required next engineering actions
-1. Import source tree without platform secrets or generated caches.
-2. Review and resolve Grok workspace-specific runtime constraints.
-3. Include engine tests in the test script.
-4. Run typecheck, tests, lint and production build.
-5. Fix stable question identity and prerequisite evidence gates.
-6. Implement encrypted backup/restore round-trip tests.
-7. Only then add UI surfaces and additional modules.
-
-## Current release status
-Architecture documentation: committed.
-Application source: pending import.
-Automated test results: not yet run.
-Deployment: not yet configured.
+## Quality status
+- GitHub source files are committed.
+- Automated browser QA and production deployment verification have not yet been completed.
+- No successful Vercel deployment is claimed.
