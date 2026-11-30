@@ -1,27 +1,38 @@
-# Lakshya — Ultimate Study Command Center
+# Lakshya — Study Command Center
 
-A mobile-first, offline-first exam preparation workspace for UPSSSC PET, SSC CHSL and UP Police Constable.
+Lakshya is a mobile-first, offline-first study planner for UPSSSC PET, SSC CHSL and UP Police Constable preparation.
 
-## Product principles
+## Open the app
+The application is a static PWA served from `index.html`. It can be deployed on Vercel or GitHub Pages. No API key or account is required for the local study workflow.
 
-- Versioned, editable exam blueprints. Unverified marks and penalties remain unset.
-- Evidence-based learning: concepts, attempts, confidence, error classes and delayed recall.
-- Deterministic daily mission planning with hard time limits and explicit reasons.
-- FSRS-backed memory scheduling.
-- AI is optional and cannot choose missions or declare mastery.
-- Export and restore are first-class safety features.
+## Current working modules
+- Daily command dashboard with a deterministic, maximum-three-block study suggestion.
+- Exam selection and editable personal study constraints.
+- Concept academy with add-concept flow.
+- Question attempt log with stable question identity (same normalized question text maps to the same item).
+- Confidence and error-class tracking.
+- Evidence view that distinguishes insufficient evidence from ready.
+- Recall queue with Again / Hard / Good / Easy scheduling.
+- Mock scheduling, score entry and analysis completion tracking.
+- 12-week study activity heatmap.
+- Focus timer (50/10) and session logging.
+- JSON backup export and validated restore.
+- Installable app shell and offline service-worker cache.
 
-## Architecture
+## Important limitations
+This is the first runnable MVP, not the full ultimate roadmap:
+- Revision intervals currently use a transparent interval heuristic; this is **not yet the FSRS algorithm**.
+- Exam blueprints are intentionally unverified and do not include hardcoded marking rules.
+- No remote AI, cloud sync, official PYQ bank, section-locked full CBT mock, encrypted backup, or native OS-wide focus blocking is included yet.
+- Data is stored in the current browser/device. Export a backup before changing browser or clearing site data.
+- A mastery status requires multiple evidence gates. It is not a predicted exam score.
 
-1. **Blueprint** — versioned exam patterns and section rules.
-2. **Evidence** — concepts, attempts, confidence, mistakes and memory state.
-3. **Mission engine** — deterministic daily blocks (maximum three primary blocks).
-4. **Surfaces** — dashboard, mentor, analytics and focus views.
+## Run / deploy
+Serve the repository root as a static site. On Vercel, use the Other framework preset, no build command, and the repository root as the output directory.
 
-## Initial scope
-
-Phase 0–1: offline foundation, provisional exam blueprints, concept tracking, FSRS reviews and explainable three-block daily missions.
-
-## Status
-
-The repository is being initialized from the supplied Grok workspace. See `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` for the product contract.
+## Product architecture
+See:
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md)
+- [User guide](docs/USER_GUIDE.md)
