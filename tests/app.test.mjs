@@ -4,8 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-const appScript = scripts.at(-1)?.[1] ?? "";
+const appScript = html.split("<script>").at(-1)?.split("</script>")[0] ?? "";
 
 test("the main app script parses", () => {
   assert.ok(appScript.length > 1000, "main application script should exist");
@@ -14,22 +13,22 @@ test("the main app script parses", () => {
 
 test("core study surfaces are present", () => {
   for (const marker of ["homeView", "conceptsView", "revisionView", "evidenceView", "mocksView", "settingsView"]) {
-    assert.match(appScript, new RegExp("function " + marker + "\\("));
+    assert.ok(appScript.includes("function " + marker + "("), marker + " should exist");
   }
 });
 
 test("question identity is stable across retakes", () => {
-  assert.match(appScript, /function stableItemId\\(/);
-  assert.match(appScript, /stableItemId\\(c,question\\)/);
+  assert.ok(appScript.includes("function stableItemId("));
+  assert.ok(appScript.includes("stableItemId(c,question)"));
 });
 
 test("backup, restore and offline shell are wired", () => {
-  assert.match(appScript, /function exportData\\(/);
-  assert.match(appScript, /function importData\\(/);
-  assert.match(html, /serviceWorker\.register/);
+  assert.ok(appScript.includes("function exportData("));
+  assert.ok(appScript.includes("function importData("));
+  assert.ok(html.includes("serviceWorker.register"));
 });
 
 test("user text is escaped before being inserted into HTML", () => {
-  assert.match(appScript, /function esc\\(/);
-  assert.match(appScript, /replace\\(\/\[&<>/);
+  assert.ok(appScript.includes("function esc("));
+  assert.ok(appScript.includes("replace(/[&<>"));
 });
